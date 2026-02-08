@@ -1,9 +1,9 @@
-# Quick MongoDB Atlas Connection Update Script
-# Run this after you get your connection string from MongoDB Atlas
+// Quick MongoDB Atlas Connection Update Script
+// Run this after you get your connection string from MongoDB Atlas
 
-# Usage: 
-# 1. Replace YOUR_CONNECTION_STRING_HERE with your actual MongoDB Atlas connection string
-# 2. Run this script: node update - mongodb.cjs
+// Usage: 
+// 1. Replace YOUR_CONNECTION_STRING_HERE with your actual MongoDB Atlas connection string
+// 2. Run this script: node update - mongodb.cjs
 
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,7 @@ const path = require('path');
 const envPath = path.join(__dirname, 'server', '.env');
 
 // REPLACE THIS with your MongoDB Atlas connection string
-const MONGODB_URI = 'YOUR_CONNECTION_STRING_HERE';
+const MONGODB_URI = 'mongodb+srv://sanjaysks1233_db_user:Sanman%402115@hosptial.e0vvjty.mongodb.net/?appName=Hosptial';
 
 // Read current .env file
 let envContent = fs.readFileSync(envPath, 'utf8');

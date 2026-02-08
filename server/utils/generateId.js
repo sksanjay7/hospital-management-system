@@ -1,21 +1,41 @@
-const generatePatientId = () => {
-    const date = new Date();
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const random = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+const Counter = require('../models/Counter');
 
-    return `OPID-${year}${month}${day}-${random}`;
+const generatePatientId = async () => {
+    try {
+        // Find and increment the counter atomically
+        const counter = await Counter.findByIdAndUpdate(
+            'patientId',
+            { $inc: { seq: 1 } },
+            { new: true, upsert: true }
+        );
+
+        // Format as 4-digit number with leading zeros
+        const sequentialNumber = String(counter.seq).padStart(4, '0');
+
+        return `OPID-${sequentialNumber}`;
+    } catch (error) {
+        console.error('Error generating patient ID:', error);
+        throw error;
+    }
 };
 
-const generateDoctorId = () => {
-    const date = new Date();
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const random = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+const generateDoctorId = async () => {
+    try {
+        // Find and increment the counter atomically
+        const counter = await Counter.findByIdAndUpdate(
+            'doctorId',
+            { $inc: { seq: 1 } },
+            { new: true, upsert: true }
+        );
 
-    return `DOC-${year}${month}${day}-${random}`;
+        // Format as 4-digit number with leading zeros
+        const sequentialNumber = String(counter.seq).padStart(4, '0');
+
+        return `DOC-${sequentialNumber}`;
+    } catch (error) {
+        console.error('Error generating doctor ID:', error);
+        throw error;
+    }
 };
 
 const generateVisitId = () => {

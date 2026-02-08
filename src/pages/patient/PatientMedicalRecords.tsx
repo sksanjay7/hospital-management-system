@@ -15,44 +15,8 @@ const PatientMedicalRecords = () => {
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [selectedRecord, setSelectedRecord] = useState<any>(null);
 
-    // Mock Data based on the mockup
-    const RECORDS = [
-        {
-            id: '#MR1236',
-            name: 'Electro cardiography',
-            date: '24 Mar 2024',
-            for: { name: 'Hendrita Clark', image: 'https://randomuser.me/api/portraits/women/11.jpg' },
-            comments: 'Take Good Rest'
-        },
-        {
-            id: '#MR3656',
-            name: 'Complete Blood Count',
-            date: '27 Mar 2024',
-            for: { name: 'Laura Stewart', image: 'https://randomuser.me/api/portraits/men/11.jpg' },
-            comments: 'Stable, no change'
-        },
-        {
-            id: '#MR1246',
-            name: 'Blood Glucose Test',
-            date: '10 Apr 2024',
-            for: { name: 'Mathew Charles', image: 'https://randomuser.me/api/portraits/women/32.jpg' },
-            comments: 'All Clear'
-        },
-        {
-            id: '#MR6985',
-            name: 'Liver Function Tests',
-            date: '19 Apr 2024',
-            for: { name: 'Christopher Joseph', image: 'https://randomuser.me/api/portraits/men/32.jpg' },
-            comments: 'Stable, no change'
-        },
-        {
-            id: '#MR3659',
-            name: 'Blood Cultures',
-            date: '27 Apr 2024',
-            for: { name: 'Elisa Salcedo', image: 'https://randomuser.me/api/portraits/women/28.jpg' },
-            comments: 'Take Good Rest'
-        }
-    ];
+    // Medical records will be loaded from the database
+    const RECORDS: any[] = [];
 
     return (
         <div className="min-h-screen bg-gray-50 flex">

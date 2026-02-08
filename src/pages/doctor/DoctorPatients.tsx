@@ -9,126 +9,8 @@ const DoctorPatients = () => {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<'active' | 'inactive'>('active');
 
-    // Mock Data to match reference image exactly
-    const patients = [
-        {
-            id: '#Apt0001',
-            name: 'Adrian',
-            image: 'https://i.pravatar.cc/150?u=1',
-            age: 42,
-            gender: 'Male',
-            bloodGroup: 'AB+',
-            date: '11 Nov 2024',
-            time: '10.45 AM',
-            location: 'Alabama, USA',
-            lastBooking: '27 Feb 2024',
-            bg: 'bg-yellow-100'
-        },
-        {
-            id: '#Apt0002',
-            name: 'Kelly Stevens',
-            image: 'https://i.pravatar.cc/150?u=2',
-            age: 37,
-            gender: 'Female',
-            bloodGroup: 'O+',
-            date: '05 Nov 2024',
-            time: '11.50 AM',
-            location: 'San Diego, USA',
-            lastBooking: '20 Mar 2024',
-            bg: 'bg-blue-100'
-        },
-        {
-            id: '#Apt0003',
-            name: 'Samuel James',
-            image: 'https://i.pravatar.cc/150?u=3',
-            age: 43,
-            gender: 'Male',
-            bloodGroup: 'B+',
-            date: '27 Oct 2024',
-            time: '09.30 AM',
-            location: 'Chicago, USA',
-            lastBooking: '12 Mar 2024',
-            bg: 'bg-orange-100'
-        },
-        {
-            id: '#Apt0004',
-            name: 'Catherine Gracey',
-            image: 'https://i.pravatar.cc/150?u=4',
-            age: 36,
-            gender: 'Female',
-            bloodGroup: 'AB-',
-            date: '18 Oct 2024',
-            time: '12.20 PM',
-            location: 'Los Angeles, USA',
-            lastBooking: '27 Feb 2024',
-            bg: 'bg-pink-100'
-        },
-        {
-            id: '#Apt0005',
-            name: 'Robert Miller',
-            image: 'https://i.pravatar.cc/150?u=5',
-            age: 38,
-            gender: 'Male',
-            bloodGroup: 'A+',
-            date: '10 Oct 2024',
-            time: '11.30 AM',
-            location: 'Dallas, USA',
-            lastBooking: '18 Feb 2024',
-            bg: 'bg-green-100'
-        },
-        {
-            id: '#Apt0006',
-            name: 'Anderea Kearns',
-            image: 'https://i.pravatar.cc/150?u=6',
-            age: 40,
-            gender: 'Female',
-            bloodGroup: 'B-',
-            date: '26 Sep 2024',
-            time: '10.20 AM',
-            location: 'San Francisco, USA',
-            lastBooking: '11 Feb 2024',
-            bg: 'bg-gray-200'
-        },
-        {
-            id: '#Apt0007',
-            name: 'Peter Anderson',
-            image: 'https://i.pravatar.cc/150?u=7',
-            age: 30,
-            gender: 'Male',
-            bloodGroup: 'A-',
-            date: '14 Sep 2024',
-            time: '08.10 AM',
-            location: 'Austin, USA',
-            lastBooking: '25 Jan 2024',
-            bg: 'bg-red-100'
-        },
-        {
-            id: '#Apt0008',
-            name: 'Emily Musick',
-            image: 'https://i.pravatar.cc/150?u=8',
-            age: 32,
-            gender: 'Female',
-            bloodGroup: 'O-',
-            date: '03 Sep 2024',
-            time: '06.00 PM',
-            location: 'Nashville, USA',
-            lastBooking: '13 Jan 2024',
-            bg: 'bg-yellow-200'
-        },
-        {
-            id: '#Apt0009',
-            name: 'Darrell Tan',
-            image: 'https://i.pravatar.cc/150?u=9',
-            age: 31,
-            gender: 'Male',
-            bloodGroup: 'AB+',
-            date: '25 Aug 2024',
-            time: '10.45 AM',
-            location: 'San Antonio, USA',
-            lastBooking: '03 Jan 2024',
-            bg: 'bg-lime-100'
-        }
-    ];
+    // Patients will be loaded from the database
+    const patients: any[] = [];
 
     return (
         <div className="min-h-screen bg-white p-6 md:p-8 font-sans text-gray-900">
@@ -151,8 +33,8 @@ const DoctorPatients = () => {
                     <button
                         onClick={() => setActiveTab('active')}
                         className={`px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all ${activeTab === 'active'
-                                ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
-                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
+                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                             }`}
                     >
                         Active
@@ -162,8 +44,8 @@ const DoctorPatients = () => {
                     <button
                         onClick={() => setActiveTab('inactive')}
                         className={`px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all ${activeTab === 'inactive'
-                                ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
-                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                            ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
+                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                             }`}
                     >
                         InActive

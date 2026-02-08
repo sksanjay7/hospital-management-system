@@ -10,17 +10,8 @@ const PatientVitals = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [showAddModal, setShowAddModal] = useState(false);
 
-    const VITALS_HISTORY = [
-        {
-            id: '#MD1236',
-            patient: { name: 'Hendrita Kearns', image: 'https://randomuser.me/api/portraits/women/11.jpg' },
-            bmi: '23.5',
-            heartRate: '89',
-            fbcStatus: '140',
-            weight: '74Kg',
-            addedOn: '22 Mar 2024'
-        }
-    ];
+    // Vitals history will be loaded from the database
+    const VITALS_HISTORY: any[] = [];
 
     return (
         <div className="min-h-screen bg-gray-50 flex">

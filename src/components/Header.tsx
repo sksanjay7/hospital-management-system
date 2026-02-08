@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Search, ChevronDown, User, LogOut } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,21 +35,8 @@ const Header = () => {
 
 
 
-          {/* Search Bar */}
-          <div className="hidden lg:flex flex-1 max-w-md mx-8">
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search doctors, specialties..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#09e5ab] focus:border-transparent transition-all"
-              />
-            </div>
-          </div>
-
-          {/* Right Side Actions */}
-          <div className="hidden lg:flex items-center gap-4">
-
+          {/* Center Actions (Login/Profile) */}
+          <div className="hidden lg:flex flex-1 justify-center items-center gap-4">
             {isAuthenticated ? (
               /* User Profile Dropdown */
               <div className="group relative">
@@ -97,8 +85,8 @@ const Header = () => {
                 </div>
               </div>
             ) : (
-              /* Login Buttons */
-              <>
+              /* Login Buttons centered */
+              <div className="flex items-center gap-4">
                 <Button
                   asChild
                   className="bg-[#09e5ab] hover:bg-[#07c593] text-white rounded-md px-6 font-medium h-10 transition-all border-none"
@@ -111,8 +99,25 @@ const Header = () => {
                 >
                   <Link to="/doctor/login">Doctor Login</Link>
                 </Button>
-              </>
+              </div>
             )}
+          </div>
+
+          {/* Search Bar (Right) */}
+          <div className="hidden lg:flex items-center w-64">
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search..."
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#09e5ab] focus:border-transparent transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Language Switcher */}
+          <div className="hidden lg:flex items-center ml-4">
+            <LanguageSwitcher />
           </div>
 
           {/* Mobile Menu Button */}

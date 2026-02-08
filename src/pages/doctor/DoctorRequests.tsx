@@ -9,69 +9,8 @@ import { doctorService } from '@/services/doctorService';
 
 const DoctorRequests = () => {
     const [loading, setLoading] = useState(false);
-    // Mock Data to match the reference image exactly
-    const [requests, setRequests] = useState<any[]>([
-        {
-            id: 1,
-            aptId: '#Apt0001',
-            name: 'Adrian',
-            image: 'https://i.pravatar.cc/150?u=1',
-            date: '11 Nov 2024',
-            time: '10.45 AM',
-            reason: 'General Visit',
-            type: 'Video Call',
-            typeIcon: Video,
-            isNew: true
-        },
-        {
-            id: 2,
-            aptId: '#Apt0002',
-            name: 'Kelly',
-            image: 'https://i.pravatar.cc/150?u=2',
-            date: '10 Nov 2024',
-            time: '02.00 PM',
-            reason: 'General Visit',
-            type: 'Direct Visit',
-            typeIcon: MapPin,
-            isNew: false
-        },
-        {
-            id: 3,
-            aptId: '#Apt0003',
-            name: 'Samuel',
-            image: 'https://i.pravatar.cc/150?u=3',
-            date: '08 Nov 2024',
-            time: '08.30 AM',
-            reason: 'Consultation for Cardio',
-            type: 'Audio Call',
-            typeIcon: Mic,
-            isNew: false
-        },
-        {
-            id: 4,
-            aptId: '#Apt0004',
-            name: 'Anderea',
-            image: 'https://i.pravatar.cc/150?u=4',
-            date: '05 Nov 2024',
-            time: '11.00 AM',
-            reason: 'Consultation for Dental',
-            type: 'Audio Call',
-            typeIcon: Mic,
-            isNew: false
-        },
-        {
-            id: 5,
-            aptId: '#Apt0005',
-            name: 'Robert',
-            image: 'https://i.pravatar.cc/150?u=5',
-            date: '07 Nov 2024',
-            time: '11.00 AM',
-            reason: 'General Visit',
-            type: 'Audio Call',
-            typeIcon: Mic,
-            isNew: false
-        }
-    ]);
+    // Appointment requests will be loaded from the database
+    const [requests, setRequests] = useState<any[]>([]);
 
     const handleAccept = (id: number, name: string) => {
         toast.success(`Accepted request from ${name}`);

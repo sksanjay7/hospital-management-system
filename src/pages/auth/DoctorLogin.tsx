@@ -8,8 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { LogIn, Stethoscope } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const DoctorLogin = () => {
+    const { t } = useTranslation(['auth', 'common']);
     const navigate = useNavigate();
     const { login } = useAuth();
     const [loading, setLoading] = useState(false);
@@ -51,25 +53,25 @@ const DoctorLogin = () => {
                         <span className="text-4xl font-bold text-[#15558d] tracking-tight">EHR</span>
                         <span className="text-4xl font-bold text-[#09e5ab] tracking-tight ml-2">NOW</span>
                     </div>
-                    <h1 className="text-3xl font-bold text-[#272b41] mb-2">Doctor Portal</h1>
-                    <p className="text-gray-600">Access your professional dashboard</p>
+                    <h1 className="text-3xl font-bold text-[#272b41] mb-2">{t('auth:doctorPortal')}</h1>
+                    <p className="text-gray-600">{t('auth:managePatientsAppointments')}</p>
                 </div>
 
                 <Card className="shadow-[0_10px_60px_rgba(0,0,0,0.1)] border-gray-100">
                     <CardHeader className="bg-gradient-to-r from-[#15558d] to-[#0092d6] text-white rounded-t-lg">
                         <CardTitle className="text-2xl flex items-center gap-2">
                             <Stethoscope className="w-6 h-6" />
-                            Doctor Login
+                            {t('auth:doctorLogin')}
                         </CardTitle>
                         <CardDescription className="text-blue-100">
-                            Manage your patients and appointments
+                            {t('auth:managePatientsAppointments')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-6">
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
                                 <Label htmlFor="identifier" className="text-[#272b41] font-semibold">
-                                    Email or Phone Number
+                                    {t('auth:emailOrPhone')}
                                 </Label>
                                 <Input
                                     id="identifier"
@@ -83,7 +85,7 @@ const DoctorLogin = () => {
                             </div>
 
                             <div>
-                                <Label htmlFor="password" className="text-[#272b41] font-semibold">Password</Label>
+                                <Label htmlFor="password" className="text-[#272b41] font-semibold">{t('auth:password')}</Label>
                                 <Input
                                     id="password"
                                     name="password"
@@ -100,14 +102,33 @@ const DoctorLogin = () => {
                                 className="w-full bg-[#15558d] hover:bg-[#104470] text-white rounded-full px-8 py-6 text-lg font-bold transition-all shadow-lg shadow-[#15558d]/20"
                                 disabled={loading}
                             >
-                                {loading ? 'Logging in...' : 'Access Dashboard'}
+                                {loading ? t('auth:loggingIn') : t('auth:accessDashboard')}
                             </Button>
+
+                            <div className="relative">
+                                <div className="absolute inset-0 flex items-center">
+                                    <span className="w-full border-t border-gray-200" />
+                                </div>
+                                <div className="relative flex justify-center text-xs uppercase">
+                                    <span className="bg-white px-2 text-gray-500">{t('common:or')}</span>
+                                </div>
+                            </div>
+
+                            <Link to="/biometric-login">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="w-full border-[#15558d] text-[#15558d] hover:bg-[#15558d] hover:text-white rounded-full px-8 py-3 text-sm font-bold transition-all"
+                                >
+                                    🔐 {t('auth:biometricLogin')}
+                                </Button>
+                            </Link>
 
                             <div className="text-center space-y-2">
                                 <p className="text-gray-600">
-                                    Don't have an account?{' '}
+                                    {t('auth:dontHaveAccount')}{' '}
                                     <Link to="/doctor/signup" className="text-[#15558d] hover:text-[#0092d6] font-semibold hover:underline">
-                                        Register here
+                                        {t('auth:registerHere')}
                                     </Link>
                                 </p>
                             </div>
@@ -118,7 +139,7 @@ const DoctorLogin = () => {
                 {/* Back to home */}
                 <div className="text-center mt-6">
                     <Link to="/" className="text-[#15558d] hover:text-[#0092d6] font-semibold hover:underline">
-                        ← Back to Home
+                        ← {t('common:backToHome')}
                     </Link>
                 </div>
             </div>

@@ -10,49 +10,8 @@ const DoctorAccounts = () => {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState<'accounts' | 'refund'>('accounts');
 
-    // Mock Data matching reference image
-    const transactions = [
-        {
-            id: '#AC-1234',
-            requestedDate: '24 Mar 2024',
-            accountNo: '5396 5250 1908 XXXX',
-            creditedOn: '26 Mar 2024',
-            amount: '$300',
-            status: 'Completed'
-        },
-        {
-            id: '#AC-1235',
-            requestedDate: '28 Mar 2024',
-            accountNo: '8833 8942 9013 XXXX',
-            creditedOn: '30 Mar 2024',
-            amount: '$400',
-            status: 'Completed'
-        },
-        {
-            id: '#AC-1236',
-            requestedDate: '02 Apr 2024',
-            accountNo: '8920 4041 4725 XXXX',
-            creditedOn: '04 Apr 2024',
-            amount: '$350',
-            status: 'Cancelled'
-        },
-        {
-            id: '#AC-1237',
-            requestedDate: '10 Apr 2024',
-            accountNo: '5730 4892 0492 XXXX',
-            creditedOn: '12 Apr 2024',
-            amount: '$220',
-            status: 'Pending'
-        },
-        {
-            id: '#AC-1238',
-            requestedDate: '16 Apr 2024',
-            accountNo: '7922 9024 5824 XXXX',
-            creditedOn: '18 Apr 2024',
-            amount: '$470',
-            status: 'Completed'
-        }
-    ];
+    // Account transactions will be loaded from the database
+    const transactions: any[] = [];
 
     const getStatusColor = (status: string) => {
         switch (status) {
@@ -157,8 +116,8 @@ const DoctorAccounts = () => {
                 <button
                     onClick={() => setActiveTab('accounts')}
                     className={`px-8 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'accounts'
-                            ? 'bg-blue-500 text-white shadow-md shadow-blue-200'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        ? 'bg-blue-500 text-white shadow-md shadow-blue-200'
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                         }`}
                 >
                     Accounts
@@ -166,8 +125,8 @@ const DoctorAccounts = () => {
                 <button
                     onClick={() => setActiveTab('refund')}
                     className={`px-8 py-2.5 rounded-lg text-sm font-bold transition-all ${activeTab === 'refund'
-                            ? 'bg-blue-500 text-white shadow-md shadow-blue-200'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        ? 'bg-blue-500 text-white shadow-md shadow-blue-200'
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                         }`}
                 >
                     Refund Request

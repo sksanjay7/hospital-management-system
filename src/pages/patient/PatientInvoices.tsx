@@ -9,44 +9,8 @@ import { toast } from 'sonner';
 const PatientInvoices = () => {
     const [searchTerm, setSearchTerm] = useState('');
 
-    // Mock Data based on the mockup
-    const INVOICES = [
-        {
-            id: '#INV1236',
-            doctor: { name: 'Edalin Hendry', image: 'https://randomuser.me/api/portraits/women/11.jpg' },
-            apptDate: '24 Mar 2024',
-            bookedOn: '21 Mar 2024',
-            amount: '$300'
-        },
-        {
-            id: '#NV3656',
-            doctor: { name: 'John Homes', image: 'https://randomuser.me/api/portraits/men/11.jpg' },
-            apptDate: '17 Mar 2024',
-            bookedOn: '14 Mar 2024',
-            amount: '$450'
-        },
-        {
-            id: '#INV1246',
-            doctor: { name: 'Shanta Neill', image: 'https://randomuser.me/api/portraits/women/32.jpg' },
-            apptDate: '11 Mar 2024',
-            bookedOn: '07 Mar 2024',
-            amount: '$250'
-        },
-        {
-            id: '#INV6985',
-            doctor: { name: 'Anthony Tran', image: 'https://randomuser.me/api/portraits/men/32.jpg' },
-            apptDate: '26 Feb 2024',
-            bookedOn: '23 Feb 2024',
-            amount: '$320'
-        },
-        {
-            id: '#INV3659',
-            doctor: { name: 'Susan Lingo', image: 'https://randomuser.me/api/portraits/women/28.jpg' },
-            apptDate: '18 Feb 2024',
-            bookedOn: '15 Feb 2024',
-            amount: '$480'
-        }
-    ];
+    // Invoices will be loaded from the database
+    const INVOICES: any[] = [];
 
     const handleDownload = (invoice: any) => {
         try {

@@ -179,12 +179,10 @@ exports.uploadScanReports = async (req, res, next) => {
 // @access  Private (Doctor)
 exports.getAllPatients = async (req, res, next) => {
     try {
-        // Get all unique patient IDs from visits
-        const visits = await Visit.find({ doctorId: req.doctor._id })
-            .distinct('patientId');
-
-        const patients = await Patient.find({ _id: { $in: visits } })
-            .select('-password');
+        // Get ALL registered patients in the system
+        const patients = await Patient.find()
+            .select('-password')
+            .sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -201,10 +199,26 @@ exports.getAllPatients = async (req, res, next) => {
 // @access  Private (Doctor)
 exports.getStats = async (req, res, next) => {
     try {
-        const totalVisits = await Visit.countDocuments({ doctorId: req.doctor._id });
-        const uniquePatients = await Visit.find({ doctorId: req.doctor._id })
-            .distinct('patientId');
-        const totalPatients = uniquePatients.length;
+        // Get ALL registered patients in the system
+        const totalPatients = await Patient.countDocuments();
+
+        // Get today's date range
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        // Get patients registered today
+        const patientsToday = await Patient.countDocuments({
+            createdAt: { $gte: today, $lt: tomorrow }
+        });
+
+        // Get appointments for this doctor
+        const totalAppointments = await Appointment.countDocuments({ doctorId: req.doctor._id });
+        const appointmentsToday = await Appointment.countDocuments({
+            doctorId: req.doctor._id,
+            appointmentDate: { $gte: today, $lt: tomorrow }
+        });
 
         const pendingQueries = await Query.countDocuments({
             doctorId: req.doctor._id,
@@ -215,7 +229,9 @@ exports.getStats = async (req, res, next) => {
             success: true,
             data: {
                 totalPatients,
-                totalVisits,
+                patientsToday,
+                appointmentsToday,
+                totalAppointments,
                 pendingQueries
             }
         });

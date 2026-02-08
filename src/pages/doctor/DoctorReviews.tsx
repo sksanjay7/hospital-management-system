@@ -8,54 +8,8 @@ import { ArrowLeft, Star, StarHalf, MessageSquare, ThumbsUp } from 'lucide-react
 const DoctorReviews = () => {
     const navigate = useNavigate();
 
-    // Mock Data
-    const reviews = [
-        {
-            id: 1,
-            patientName: 'Adrian Marshall',
-            patientImage: 'https://i.pravatar.cc/150?u=1',
-            date: '12 Nov 2024',
-            rating: 5,
-            comment: 'Dr. Smith was incredibly professional and attentive. He took the time to explain everything clearly and made me feel very comfortable throughout the consultation. Highly recommended!',
-            likes: 12
-        },
-        {
-            id: 2,
-            patientName: 'Kelly Stevens',
-            patientImage: 'https://i.pravatar.cc/150?u=2',
-            date: '10 Nov 2024',
-            rating: 4.5,
-            comment: 'Great experience overall. The clinic is clean and modern. The waiting time was a bit longer than expected, but the doctor was worth the wait.',
-            likes: 8
-        },
-        {
-            id: 3,
-            patientName: 'Samuel James',
-            patientImage: 'https://i.pravatar.cc/150?u=3',
-            date: '08 Nov 2024',
-            rating: 5,
-            comment: 'Excellent service! The diagnosis was spot on and the treatment plan is working wonders. Thank you so much!',
-            likes: 5
-        },
-        {
-            id: 4,
-            patientName: 'Catherine Gracey',
-            patientImage: 'https://i.pravatar.cc/150?u=4',
-            date: '05 Nov 2024',
-            rating: 4,
-            comment: 'Very kind and knowledgeable doctor. Staff was also very friendly.',
-            likes: 3
-        },
-        {
-            id: 5,
-            patientName: 'Robert Miller',
-            patientImage: 'https://i.pravatar.cc/150?u=5',
-            date: '01 Nov 2024',
-            rating: 5,
-            comment: 'Best doctor in the city! I have recommended him to all my friends and family.',
-            likes: 15
-        }
-    ];
+    // Reviews will be loaded from the database
+    const reviews: any[] = [];
 
     const renderStars = (rating: number) => {
         const stars = [];

@@ -16,49 +16,8 @@ const PatientDependants = () => {
     const [selectedDependant, setSelectedDependant] = useState<any>(null);
     const [loading, setLoading] = useState(true);
 
-    // Mock Data based on the design mockup
-    const [dependants, setDependants] = useState([
-        {
-            id: 1,
-            name: 'Laura',
-            relation: 'Mother',
-            gender: 'Female',
-            age: '58 Years 20 Days',
-            bloodGroup: 'AB+ve',
-            image: 'https://randomuser.me/api/portraits/women/11.jpg',
-            active: true
-        },
-        {
-            id: 2,
-            name: 'Mathew',
-            relation: 'Father',
-            gender: 'Male',
-            age: '59 Years 15 Days',
-            bloodGroup: 'AB+ve',
-            image: 'https://randomuser.me/api/portraits/men/11.jpg',
-            active: true
-        },
-        {
-            id: 3,
-            name: 'Christopher',
-            relation: 'Brother',
-            gender: 'Male',
-            age: '32 Years 6 Months',
-            bloodGroup: 'A+ve',
-            image: 'https://randomuser.me/api/portraits/men/32.jpg',
-            active: true
-        },
-        {
-            id: 4,
-            name: 'Elisa',
-            relation: 'Sister',
-            gender: 'Female',
-            age: '28 Years 4 Months',
-            bloodGroup: 'B+ve',
-            image: 'https://randomuser.me/api/portraits/women/28.jpg',
-            active: false
-        }
-    ]);
+    // Dependants will be loaded from the database
+    const [dependants, setDependants] = useState([]);
 
     useEffect(() => {
         fetchDependants();

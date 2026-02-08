@@ -11,80 +11,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 const PatientMessages = () => {
     const [messageInput, setMessageInput] = useState('');
 
-    const ONLINE_USERS = [
-        { id: 1, image: 'https://randomuser.me/api/portraits/men/1.jpg', name: 'User 1' },
-        { id: 2, image: 'https://randomuser.me/api/portraits/women/2.jpg', name: 'User 2' },
-        { id: 3, image: 'https://randomuser.me/api/portraits/men/3.jpg', name: 'User 3' },
-        { id: 4, image: 'https://randomuser.me/api/portraits/women/4.jpg', name: 'User 4' },
-        { id: 5, image: 'https://randomuser.me/api/portraits/women/5.jpg', name: 'User 5' },
-    ];
+    // Online users will be loaded from the database
+    const ONLINE_USERS: any[] = [];
 
-    const PINNED_CHATS = [
-        {
-            id: 1,
-            name: 'Adrian Marshall',
-            image: 'https://randomuser.me/api/portraits/men/32.jpg',
-            lastMessage: 'Have you called them?',
-            time: 'Just Now',
-            isPinned: true,
-            isRead: true,
-            online: true
-        },
-        {
-            id: 2,
-            name: 'Dr Joseph Boyd',
-            image: 'https://randomuser.me/api/portraits/men/85.jpg',
-            lastMessage: 'Video',
-            type: 'video',
-            time: 'Yesterday',
-            isPinned: true,
-            isRead: false,
-            online: false
-        },
-        {
-            id: 3,
-            name: 'Dr Edalin Hendry',
-            image: 'https://randomuser.me/api/portraits/women/11.jpg',
-            lastMessage: 'Prescription.doc',
-            type: 'file',
-            time: '10:20 PM',
-            isPinned: true,
-            isRead: true,
-            online: true,
-            active: true
-        }
-    ];
+    // Pinned chats will be loaded from the database
+    const PINNED_CHATS: any[] = [];
 
-    const RECENT_CHATS = [
-        {
-            id: 4,
-            name: 'Kelly Stevens',
-            image: 'https://randomuser.me/api/portraits/women/65.jpg',
-            lastMessage: 'Have you called them?',
-            time: 'Just Now',
-            unreadCount: 2,
-            online: true
-        },
-        {
-            id: 5,
-            name: 'Robert Miller',
-            image: 'https://randomuser.me/api/portraits/men/22.jpg',
-            lastMessage: 'Video',
-            type: 'video',
-            time: 'Yesterday',
-            isRead: true,
-            online: true
-        },
-        {
-            id: 6,
-            name: 'Emily Musick',
-            image: 'https://randomuser.me/api/portraits/women/33.jpg',
-            lastMessage: 'Thanks for the help!',
-            time: '10:20 PM',
-            isRead: true,
-            online: false
-        }
-    ];
+    const RECENT_CHATS: any[] = [];
 
     return (
         <div className="h-screen bg-gray-50 flex overflow-hidden">

@@ -8,8 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { LogIn, User } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const PatientLogin = () => {
+    const { t } = useTranslation(['auth', 'common']);
     const navigate = useNavigate();
     const { login } = useAuth();
     const [loading, setLoading] = useState(false);
@@ -51,18 +53,18 @@ const PatientLogin = () => {
                         <span className="text-4xl font-bold text-[#15558d] tracking-tight">EHR</span>
                         <span className="text-4xl font-bold text-[#09e5ab] tracking-tight ml-2">NOW</span>
                     </div>
-                    <h1 className="text-3xl font-bold text-[#272b41] mb-2">Patient Login</h1>
-                    <p className="text-gray-600">Access your medical records securely</p>
+                    <h1 className="text-3xl font-bold text-[#272b41] mb-2">{t('auth:patientLogin')}</h1>
+                    <p className="text-gray-600">{t('auth:accessRecords')}</p>
                 </div>
 
                 <Card className="shadow-[0_10px_60px_rgba(0,0,0,0.1)] border-gray-100">
                     <CardHeader className="bg-gradient-to-r from-[#15558d] to-[#0092d6] text-white rounded-t-lg">
                         <CardTitle className="text-2xl flex items-center gap-2">
                             <LogIn className="w-6 h-6" />
-                            Welcome Back
+                            {t('auth:welcomeBack')}
                         </CardTitle>
                         <CardDescription className="text-blue-100">
-                            Login to view your health records
+                            {t('auth:loginToView')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-6">
@@ -70,21 +72,21 @@ const PatientLogin = () => {
                             <div>
                                 <Label htmlFor="identifier" className="text-[#272b41] font-semibold flex items-center gap-2">
                                     <User className="w-4 h-4" />
-                                    Patient ID or Mobile Number
+                                    {t('auth:patientIdOrMobile')}
                                 </Label>
                                 <Input
                                     id="identifier"
                                     name="identifier"
                                     value={formData.identifier}
                                     onChange={handleChange}
-                                    placeholder="OPID-XXXXXXXX-XXXX or Mobile"
+                                    placeholder="0001 or Mobile Number"
                                     required
                                     className="mt-1 border-gray-300 focus:border-[#15558d] focus:ring-[#15558d]"
                                 />
                             </div>
 
                             <div>
-                                <Label htmlFor="password" className="text-[#272b41] font-semibold">Password</Label>
+                                <Label htmlFor="password" className="text-[#272b41] font-semibold">{t('auth:password')}</Label>
                                 <Input
                                     id="password"
                                     name="password"
@@ -101,14 +103,33 @@ const PatientLogin = () => {
                                 className="w-full bg-[#09e5ab] hover:bg-[#07c593] text-white rounded-full px-8 py-6 text-lg font-bold transition-all shadow-lg shadow-[#09e5ab]/20"
                                 disabled={loading}
                             >
-                                {loading ? 'Logging in...' : 'Login to Dashboard'}
+                                {loading ? t('auth:loggingIn') : t('auth:loginToDashboard')}
                             </Button>
+
+                            <div className="relative">
+                                <div className="absolute inset-0 flex items-center">
+                                    <span className="w-full border-t border-gray-200" />
+                                </div>
+                                <div className="relative flex justify-center text-xs uppercase">
+                                    <span className="bg-white px-2 text-gray-500">{t('common:or')}</span>
+                                </div>
+                            </div>
+
+                            <Link to="/biometric-login">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="w-full border-[#15558d] text-[#15558d] hover:bg-[#15558d] hover:text-white rounded-full px-8 py-3 text-sm font-bold transition-all"
+                                >
+                                    🔐 {t('auth:biometricLogin')}
+                                </Button>
+                            </Link>
 
                             <div className="text-center space-y-2">
                                 <p className="text-gray-600">
-                                    Don't have an account?{' '}
+                                    {t('auth:dontHaveAccount')}{' '}
                                     <Link to="/patient/signup" className="text-[#15558d] hover:text-[#0092d6] font-semibold hover:underline">
-                                        Register here
+                                        {t('auth:registerHere')}
                                     </Link>
                                 </p>
                             </div>
@@ -119,7 +140,7 @@ const PatientLogin = () => {
                 {/* Back to home */}
                 <div className="text-center mt-6">
                     <Link to="/" className="text-[#15558d] hover:text-[#0092d6] font-semibold hover:underline">
-                        ← Back to Home
+                        ← {t('common:backToHome')}
                     </Link>
                 </div>
             </div>

@@ -19,11 +19,11 @@ exports.patientSignup = async (req, res, next) => {
             });
         }
 
-        // Generate unique patient ID
+        // Generate unique patient ID (sequential 4-digit format)
         let patientId;
         let isUnique = false;
         while (!isUnique) {
-            patientId = generatePatientId();
+            patientId = await generatePatientId();
             const existing = await Patient.findOne({ patientId });
             if (!existing) isUnique = true;
         }
@@ -75,8 +75,14 @@ exports.patientLogin = async (req, res, next) => {
         }
 
         // Find patient by patientId or mobileNumber
+        // If identifier is just numbers (e.g., "0001"), convert to full format (e.g., "OPID-0001")
+        let searchIdentifier = identifier;
+        if (/^\d{4}$/.test(identifier)) {
+            searchIdentifier = `OPID-${identifier}`;
+        }
+
         const patient = await Patient.findOne({
-            $or: [{ patientId: identifier }, { mobileNumber: identifier }]
+            $or: [{ patientId: searchIdentifier }, { mobileNumber: identifier }]
         }).select('+password');
 
         if (!patient) {
@@ -144,11 +150,11 @@ exports.doctorSignup = async (req, res, next) => {
             });
         }
 
-        // Generate unique doctor ID
+        // Generate unique doctor ID (sequential 4-digit format)
         let doctorId;
         let isUnique = false;
         while (!isUnique) {
-            doctorId = generateDoctorId();
+            doctorId = await generateDoctorId();
             const existing = await Doctor.findOne({ doctorId });
             if (!existing) isUnique = true;
         }

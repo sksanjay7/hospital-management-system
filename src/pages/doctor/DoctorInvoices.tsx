@@ -8,65 +8,8 @@ import { toast } from 'sonner';
 const DoctorInvoices = () => {
     const navigate = useNavigate();
 
-    // Mock Data matching the reference image
-    const invoices = [
-        {
-            id: '#Inv-2021',
-            patientName: 'Edalin Hendry',
-            patientImage: 'https://i.pravatar.cc/150?u=10',
-            aptDate: '24 Mar 2024',
-            bookedOn: '21 Mar 2024',
-            amount: '$300'
-        },
-        {
-            id: '#Inv-2021',
-            patientName: 'John Homes',
-            patientImage: 'https://i.pravatar.cc/150?u=11',
-            aptDate: '17 Mar 2024',
-            bookedOn: '14 Mar 2024',
-            amount: '$450'
-        },
-        {
-            id: '#Inv-2021',
-            patientName: 'Shanta Neill',
-            patientImage: 'https://i.pravatar.cc/150?u=12',
-            aptDate: '11 Mar 2024',
-            bookedOn: '07 Mar 2024',
-            amount: '$250'
-        },
-        {
-            id: '#Inv-2021',
-            patientName: 'Anthony Tran',
-            patientImage: 'https://i.pravatar.cc/150?u=13',
-            aptDate: '26 Feb 2024',
-            bookedOn: '23 Feb 2024',
-            amount: '$320'
-        },
-        {
-            id: '#Inv-2021',
-            patientName: 'Susan Lingo',
-            patientImage: 'https://i.pravatar.cc/150?u=14',
-            aptDate: '18 Feb 2024',
-            bookedOn: '15 Feb 2024',
-            amount: '$480'
-        },
-        {
-            id: '#IApt123',
-            patientName: 'Joseph Boyd',
-            patientImage: 'https://i.pravatar.cc/150?u=15',
-            aptDate: '10 Feb 2024',
-            bookedOn: '07 Feb 2024',
-            amount: '$260'
-        },
-        {
-            id: '#Inv-2021',
-            patientName: 'Juliet Gabriel',
-            patientImage: 'https://i.pravatar.cc/150?u=16',
-            aptDate: '28 Jan 2024',
-            bookedOn: '25 Jan 2024',
-            amount: '$350'
-        }
-    ];
+    // Invoices will be loaded from the database
+    const invoices: any[] = [];
 
     const handlePrint = (id: string) => {
         toast.info(`Printing invoice ${id}...`);

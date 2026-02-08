@@ -259,52 +259,7 @@ const PatientDashboard = () => {
                     ) : (
                         <>
                             {/* Top Grid */}
-                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                                {/* Health Records Card */}
-                                <Card className="lg:col-span-2 shadow-sm border-gray-100">
-                                    <CardHeader>
-                                        <CardTitle className="text-lg font-semibold text-gray-800">Health Records</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="flex flex-col md:flex-row gap-6">
-                                            <div className="flex-1 grid grid-cols-2 gap-x-8 gap-y-6">
-                                                <VitalStat icon={Heart} label="Heart Rate" value={`${vitals.heartRate} Bpm`} trend="2%" color="text-red-500" />
-                                                <VitalStat icon={Thermometer} label="Body Temperature" value={`${vitals.temp} C`} color="text-orange-500" />
-                                                <VitalStat icon={Droplets} label="Glucose Level" value={vitals.glucose} trend="6%" color="text-blue-500" />
-                                                <VitalStat icon={Activity} label="SP02" value={vitals.spo2} color="text-indigo-500" />
-                                                <VitalStat icon={Activity} label="Blood Pressure" value={`${vitals.bp} mg/dl`} trend="2%" color="text-red-600" />
-                                                <VitalStat icon={Weight} label="BMI" value={`${vitals.bmi} kg/m2`} color="text-purple-500" />
-                                            </div>
-                                            <div className="w-full md:w-48 flex flex-col items-center justify-center border-l border-gray-100 px-4">
-                                                <h4 className="text-sm font-medium text-gray-500 mb-4">Overall Report</h4>
-                                                <div className="relative w-32 h-32">
-                                                    <ResponsiveContainer width="100%" height="100%">
-                                                        <PieChart>
-                                                            <Pie
-                                                                data={healthStatusData}
-                                                                innerRadius={45}
-                                                                outerRadius={55}
-                                                                startAngle={90}
-                                                                endAngle={-270}
-                                                                dataKey="value"
-                                                            >
-                                                                {healthStatusData.map((entry, index) => (
-                                                                    <Cell key={`cell-${index}`} fill={entry.color} />
-                                                                ))}
-                                                            </Pie>
-                                                        </PieChart>
-                                                    </ResponsiveContainer>
-                                                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                                        <span className="text-2xl font-bold text-[#09e5ab]">95%</span>
-                                                    </div>
-                                                </div>
-                                                <p className="text-xs text-center text-gray-500 mt-2">Your health is <br /> <span className="text-[#09e5ab] font-bold">95% Normal</span></p>
-                                                <Button size="sm" className="mt-4 w-full bg-[#1a1f37] text-white hover:bg-[#2a3055]">View Details</Button>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-
+                            <div className="grid grid-cols-1 lg:grid-cols-1 gap-6">
                                 {/* Right Column Widgets */}
                                 <div className="space-y-6">
                                     {/* Book Appointment Banner */}
@@ -378,27 +333,36 @@ const PatientDashboard = () => {
                                             ))}
                                         </div>
 
-                                        <div className="bg-blue-50/50 rounded-xl p-4 border border-blue-100">
-                                            <div className="flex items-start justify-between mb-4">
-                                                <div className="flex gap-3">
-                                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" className="w-12 h-12 rounded-lg object-cover" alt="Doctor" />
-                                                    <div>
-                                                        <h4 className="font-semibold text-gray-900">Dr. Edalin Hendry</h4>
-                                                        <p className="text-xs text-blue-600 font-medium">Dentist</p>
-                                                        <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
-                                                            <span>21 Mar 2024</span>
-                                                            <span>•</span>
-                                                            <span>10:30 AM</span>
+                                        {visits.length > 0 && visits[0] ? (
+                                            <div className="bg-blue-50/50 rounded-xl p-4 border border-blue-100">
+                                                <div className="flex items-start justify-between mb-4">
+                                                    <div className="flex gap-3">
+                                                        <div className="w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center">
+                                                            <User className="w-6 h-6 text-gray-400" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 className="font-semibold text-gray-900">{visits[0].doctorName || 'Doctor'}</h4>
+                                                            <p className="text-xs text-blue-600 font-medium">Specialist</p>
+                                                            <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+                                                                <span>{new Date(visits[0].visitDate).toLocaleDateString()}</span>
+                                                                <span>•</span>
+                                                                <span>{new Date(visits[0].visitDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                                            </div>
                                                         </div>
                                                     </div>
+                                                    <Button variant="ghost" size="icon" className="bg-white"><FileText className="w-4 h-4" /></Button>
                                                 </div>
-                                                <Button variant="ghost" size="icon" className="bg-white"><FileText className="w-4 h-4" /></Button>
+                                                <div className="flex gap-3">
+                                                    <Button variant="outline" className="flex-1 bg-white border-none shadow-sm text-gray-700">Chat Now</Button>
+                                                    <Button className="flex-1 bg-[#09e5ab] hover:bg-[#07c593] text-white border-none">Attend</Button>
+                                                </div>
                                             </div>
-                                            <div className="flex gap-3">
-                                                <Button variant="outline" className="flex-1 bg-white border-none shadow-sm text-gray-700">Chat Now</Button>
-                                                <Button className="flex-1 bg-[#09e5ab] hover:bg-[#07c593] text-white border-none">Attend</Button>
+                                        ) : (
+                                            <div className="bg-gray-50 rounded-xl p-8 text-center">
+                                                <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-2" />
+                                                <p className="text-sm text-gray-500">No upcoming appointments</p>
                                             </div>
-                                        </div>
+                                        )}
                                     </CardContent>
                                 </Card>
 
@@ -487,39 +451,48 @@ const PatientDashboard = () => {
                                             </div>
                                         </CardHeader>
                                         <CardContent>
-                                            <div className="flex flex-col md:flex-row gap-6">
-                                                <div className="flex items-start gap-4">
-                                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Doctor" className="w-14 h-14 rounded-lg object-cover" />
-                                                    <div>
-                                                        <h4 className="font-bold text-gray-900 text-lg">Dr.Edalin Hendry</h4>
-                                                        <p className="text-sm text-gray-500">Dental Specialist</p>
-                                                    </div>
-                                                </div>
-                                                <div className="flex flex-col gap-2 flex-1">
-                                                    <div className="flex justify-between items-start">
+                                            {visits.length > 0 && visits[0] ? (
+                                                <div className="flex flex-col md:flex-row gap-6">
+                                                    <div className="flex items-start gap-4">
+                                                        <div className="w-14 h-14 rounded-lg bg-gray-200 flex items-center justify-center">
+                                                            <User className="w-8 h-8 text-gray-400" />
+                                                        </div>
                                                         <div>
-                                                            <h4 className="font-semibold text-gray-900 mb-2">Thursday, Mar 2024</h4>
-                                                            <div className="space-y-2">
-                                                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                                                    <Clock className="w-4 h-4 text-[#1a1f37]" />
-                                                                    <span>Time : 04:00 PM - 04:30 PM (30 Min)</span>
-                                                                </div>
-                                                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                                                    <MapPin className="w-4 h-4 text-[#1a1f37]" />
-                                                                    <span>Newyork, United States</span>
+                                                            <h4 className="font-bold text-gray-900 text-lg">{visits[0].doctorName || 'Doctor'}</h4>
+                                                            <p className="text-sm text-gray-500">Specialist</p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="flex flex-col gap-2 flex-1">
+                                                        <div className="flex justify-between items-start">
+                                                            <div>
+                                                                <h4 className="font-semibold text-gray-900 mb-2">{new Date(visits[0].visitDate).toLocaleDateString('en-US', { weekday: 'long', month: 'short', year: 'numeric' })}</h4>
+                                                                <div className="space-y-2">
+                                                                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                                                                        <Clock className="w-4 h-4 text-[#1a1f37]" />
+                                                                        <span>Time : {new Date(visits[0].visitDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                                                    </div>
+                                                                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                                                                        <MapPin className="w-4 h-4 text-[#1a1f37]" />
+                                                                        <span>Location</span>
+                                                                    </div>
                                                                 </div>
                                                             </div>
+                                                            <span className="bg-[#e93b3b] text-white text-xs font-bold px-3 py-1.5 rounded-md flex items-center gap-1">
+                                                                <Video className="w-3 h-3 fill-white" /> 30 Min
+                                                            </span>
                                                         </div>
-                                                        <span className="bg-[#e93b3b] text-white text-xs font-bold px-3 py-1.5 rounded-md flex items-center gap-1">
-                                                            <Video className="w-3 h-3 fill-white" /> 30 Min
-                                                        </span>
-                                                    </div>
-                                                    <div className="flex gap-4 mt-4">
-                                                        <Button variant="outline" className="flex-1 border-blue-500 text-blue-500 hover:bg-blue-50">Reschedule</Button>
-                                                        <Button className="flex-1 bg-[#007bff] hover:bg-blue-600 text-white">View Details</Button>
+                                                        <div className="flex gap-4 mt-4">
+                                                            <Button variant="outline" className="flex-1 border-blue-500 text-blue-500 hover:bg-blue-50">Reschedule</Button>
+                                                            <Button className="flex-1 bg-[#007bff] hover:bg-blue-600 text-white">View Details</Button>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            ) : (
+                                                <div className="text-center py-8">
+                                                    <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-2" />
+                                                    <p className="text-sm text-gray-500">No past appointments</p>
+                                                </div>
+                                            )}
                                         </CardContent>
                                     </Card>
 

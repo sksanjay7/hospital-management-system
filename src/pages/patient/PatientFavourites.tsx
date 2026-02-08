@@ -39,75 +39,8 @@ const PatientFavourites = () => {
         toast.success('Logged out successfully');
     };
 
-    // Mock Data to match the design EXACTLY
-    const FAVOURITES = [
-        {
-            id: 1,
-            name: 'Dr.Edalin Hendry',
-            specialty: 'MD - Cardiology',
-            rating: 5.0,
-            reviews: 45, // Not in mockup explicitly but implied by stars
-            nextAvailable: '23 Mar 2024',
-            location: 'Newyork, USA',
-            lastBooked: '21 Jan 2023',
-            image: 'https://randomuser.me/api/portraits/men/32.jpg'
-        },
-        {
-            id: 2,
-            name: 'Dr.Shanta Nesmith',
-            specialty: 'DO - Oncology',
-            rating: 4.5, // 4 stars and a half roughly
-            reviews: 35,
-            nextAvailable: '27 Mar 2024',
-            location: 'Los Angeles, USA',
-            lastBooked: '18 Jan 2023',
-            image: 'https://randomuser.me/api/portraits/women/44.jpg'
-        },
-        {
-            id: 3,
-            name: 'Dr.John Ewel',
-            specialty: 'MD - Orthopedics',
-            rating: 5.0,
-            reviews: 50,
-            nextAvailable: '02 Apr 2024',
-            location: 'Dallas, USA',
-            lastBooked: '28 Jan 2023',
-            image: 'https://randomuser.me/api/portraits/men/45.jpg'
-        },
-        {
-            id: 4,
-            name: 'Dr.Susan Fenimore',
-            specialty: 'DO - Dermatology',
-            rating: 4.0,
-            reviews: 20,
-            nextAvailable: '11 Apr 2024',
-            location: 'Chicago, USA',
-            lastBooked: '08 Feb 2023',
-            image: 'https://randomuser.me/api/portraits/women/68.jpg'
-        },
-        {
-            id: 5,
-            name: 'Dr.Juliet Rios',
-            specialty: 'MD - Neurology',
-            rating: 5.0,
-            reviews: 12,
-            nextAvailable: '18 Apr 2024',
-            location: 'Detroit, USA',
-            lastBooked: '16 Feb 2023',
-            image: 'https://randomuser.me/api/portraits/women/90.jpg'
-        },
-        {
-            id: 6,
-            name: 'Dr.Joseph Engels',
-            specialty: 'MD - Pediatrics',
-            rating: 4.0,
-            reviews: 28,
-            nextAvailable: '10 May 2024',
-            location: 'Las Vegas, USA',
-            lastBooked: '08 Mar 2023',
-            image: 'https://randomuser.me/api/portraits/men/85.jpg'
-        }
-    ];
+    // Favourite doctors will be loaded from the database
+    const FAVOURITES: any[] = [];
 
     const filteredFavourites = FAVOURITES.filter(doc =>
         doc.name.toLowerCase().includes(searchTerm.toLowerCase()) ||

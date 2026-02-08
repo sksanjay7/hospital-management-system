@@ -4,49 +4,8 @@ import PatientSidebar from '@/components/PatientSidebar';
 import { Wallet as WalletIcon, CreditCard, DollarSign } from 'lucide-react';
 
 const PatientWallet = () => {
-    // Mock Data based on the mockup
-    const TRANSACTIONS = [
-        {
-            id: '#AC1234',
-            accountNo: '5396 5250 1908 XXXX',
-            reason: 'Appointment',
-            date: '26 Mar 2024',
-            amount: '$300',
-            status: 'Completed'
-        },
-        {
-            id: '#AC3656',
-            accountNo: '6372 4902 4902 XXXX',
-            reason: 'Appointment',
-            date: '28 Mar 2024',
-            amount: '$480',
-            status: 'Completed'
-        },
-        {
-            id: '#AC1246',
-            accountNo: '4892 0204 4924 XXXX',
-            reason: 'Appointment',
-            date: '11 Apr 2024',
-            amount: '$250',
-            status: 'Completed'
-        },
-        {
-            id: '#AC6985',
-            accountNo: '5730 4892 0492 XXXX',
-            reason: 'Refund',
-            date: '18 Apr 2024',
-            amount: '$220',
-            status: 'Pending'
-        },
-        {
-            id: '#AC3659',
-            accountNo: '7922 9024 5824 XXXX',
-            reason: 'Appointment',
-            date: '29 Apr 2024',
-            amount: '$350',
-            status: 'Completed'
-        }
-    ];
+    // Wallet transactions will be loaded from the database
+    const TRANSACTIONS: any[] = [];
 
     return (
         <div className="min-h-screen bg-gray-50 flex">
@@ -158,8 +117,8 @@ const PatientWallet = () => {
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${txn.status === 'Completed'
-                                                        ? 'bg-green-50 text-green-600'
-                                                        : 'bg-yellow-50 text-yellow-600'
+                                                    ? 'bg-green-50 text-green-600'
+                                                    : 'bg-yellow-50 text-yellow-600'
                                                     }`}>
                                                     <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${txn.status === 'Completed' ? 'bg-green-600' : 'bg-yellow-600'
                                                         }`}></span>

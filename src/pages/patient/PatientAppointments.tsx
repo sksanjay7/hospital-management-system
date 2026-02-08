@@ -45,58 +45,10 @@ const PatientAppointments = () => {
         toast.success('Logged out successfully');
     };
 
-    // Mock data matching the design exactly for fallback
-    const MOCK_VISITS = [
-        {
-            _id: 'mock1',
-            visitId: 'Apt0001',
-            doctorName: 'Dr Edalin Hendry',
-            visitDate: '2023-07-22T12:00:00',
-            status: 'Reschedule',
-            type: 'Video Call',
-            fees: '$200',
-            patientName: 'Andrew',
-            doctorEmail: 'edalin@Example.Com',
-            doctorPhone: '+1 504 368 6874',
-            doctorImg: 'https://randomuser.me/api/portraits/men/32.jpg'
-        },
-        {
-            _id: 'mock2',
-            visitId: 'Apt0001',
-            doctorName: 'Dr Edalin Hendry',
-            visitDate: '2023-07-22T12:00:00',
-            status: 'Completed',
-            type: 'Video Call',
-            fees: '$200',
-            patientName: 'Andrew',
-            doctorEmail: 'edalin@Example.Com',
-            doctorPhone: '+1 504 368 6874',
-            doctorImg: 'https://randomuser.me/api/portraits/men/32.jpg'
-        }
-    ];
+    // Appointments will be loaded from the database
+    const MOCK_VISITS: any[] = [];
 
-    const MOCK_RECENT = [
-        {
-            visitId: 'Apt0002',
-            doctorName: 'Dr.Shanta Nesmith',
-            visitDate: '2024-11-11T10:45:00',
-            email: 'shanta@example.com',
-            phone: '+1 504 368 6874',
-            img: 'https://randomuser.me/api/portraits/women/44.jpg',
-            type: 'General Visit',
-            mode: 'Chat'
-        },
-        {
-            visitId: 'Apt0003',
-            doctorName: 'Dr.John Ewel',
-            visitDate: '2024-10-27T09:30:00',
-            email: 'john@example.com',
-            phone: '+1 749 104 6291',
-            img: 'https://randomuser.me/api/portraits/men/45.jpg',
-            type: 'General Visit',
-            mode: 'Video Call'
-        }
-    ];
+    const MOCK_RECENT: any[] = [];
 
     // Use visits if available, otherwise use mock data for design showcase
     const displayVisits = visits.length > 0 ? visits : MOCK_VISITS;

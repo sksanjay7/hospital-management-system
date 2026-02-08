@@ -7,6 +7,7 @@ import PatientSignup from './pages/auth/PatientSignup';
 import PatientLogin from './pages/auth/PatientLogin';
 import DoctorSignup from './pages/auth/DoctorSignup';
 import DoctorLogin from './pages/auth/DoctorLogin';
+import BiometricLogin from './pages/auth/BiometricLogin';
 
 // Patient pages
 import PatientDashboard from './pages/patient/PatientDashboard';
@@ -49,6 +50,9 @@ const App = () => {
       {/* Doctor auth routes */}
       <Route path="/doctor/signup" element={<DoctorSignup />} />
       <Route path="/doctor/login" element={<DoctorLogin />} />
+
+      {/* Biometric auth route */}
+      <Route path="/biometric-login" element={<BiometricLogin />} />
 
       {/* Protected patient routes */}
       <Route
